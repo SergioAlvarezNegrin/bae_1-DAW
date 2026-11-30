@@ -27,11 +27,14 @@ CREATE TABLE favorite_song(
     song_id_fk INTEGER,
     date TEXT,
     PRIMARY KEY (client_id_fk, song_id_fk)
+    -- CONSTRAINT "client_id_fk_constraint" FOREIGN KEY (client_id_fk) REFERENCES clients(id) --
+    -- CONSTRAINT "song_id_fk_constraint" FOREIGN KEY (client_id_fk) REFERENCES songs(id) --
 );
 
+-- Solo funciona en PostgreSQL --
 -- ALTER TABLE favorite_song ADD CONSTRAINT "pk_favorite_song" PRIMARY KEY (client_id_fk, song_id_fk); --
 -- ALTER TABLE favorite_song DROP CONSTRAINT "pk_favorite_song"; --
--- Solo funciona en PostgreSQL --
+-- ALTER TABLE favorite_song ADD CONSTRAINT "client_id_fk_constraint" FOREIGN KEY (client_id_fk) REFERENCES clients(id); --
 CREATE TABLE song_plays (
     id INTEGER PRIMARY KEY,
     song_if_fk INTEGER,
