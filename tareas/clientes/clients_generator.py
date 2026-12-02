@@ -1,7 +1,7 @@
 import csv
 
 # CONSTANTES
-TOTAL_CLIENTES = 1000
+TOTAL_CLIENTES = 10
 EDAD_MINIMA = 18
 EDAD_MAXIMA = 70
 EDAD_RANGO = EDAD_MAXIMA - EDAD_MINIMA + 1
@@ -118,8 +118,8 @@ with open(NOMBRE_ARCHIVO, 'w', newline='', encoding=CODIFICACION) as archivo:
     escritor = csv.writer(archivo, delimiter=DELIMITADOR)
 
     while contador < TOTAL_CLIENTES:
-        nombre = NOMBRES[indice_nombre]
-        apellido = APELLIDOS[indice_apellido]
+        nombre = NOMBRES[contador % len(NOMBRES)]
+        apellido = APELLIDOS[contador % len(APELLIDOS)]
 
         nombre_completo = f'{nombre} {apellido}'
 

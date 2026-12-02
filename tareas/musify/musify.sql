@@ -37,10 +37,28 @@ CREATE TABLE favorite_song(
 -- ALTER TABLE favorite_song ADD CONSTRAINT "client_id_fk_constraint" FOREIGN KEY (client_id_fk) REFERENCES clients(id); --
 CREATE TABLE song_plays (
     id INTEGER PRIMARY KEY,
-    song_if_fk INTEGER,
+    song_id_fk INTEGER,
     client_id_fk INTEGER,
     date TEXT
     -- PRIMARY KEY (client_id_fk, song_id_fk, date) --
+);
+
+CREATE TABLE playlist(
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    date TEXT
+);
+
+CREATE TABLE clients_playlist(
+    client_id_fk INTEGER,
+    playlist_id_fk INTEGER,
+    PRIMARY KEY (client_id_fk, playlist_id_fk)
+);
+
+CREATE TABLE song_playlist(
+    song_id_fk INTEGER,
+    playlist_id_fk INTEGER,
+    PRIMARY KEY (song_id_fk, playlist_id_fk)
 );
 
 INSERT INTO
@@ -88,7 +106,42 @@ VALUES
     (3, 'Dos Mil 16', 6, 208),
     (4, 'ASHE', 4, 156),
     (5, 'AMORTAL', 4, 167),
-    (6, 'NO ES MI VIDA REAL', 4, 129);
+    (6, 'NO ES MI VIDA REAL', 4, 129),
+    (7, 'Coda Feliz', NULL, 90);
+
+INSERT INTO
+    clients (id, name, email, hashed_password)
+VALUES
+    (1, 'Pablo', 'pablo1daw@gmail.com', 'ahfjkahfks');
+
+INSERT INTO
+    favorite_song (client_id_fk, song_id_fk, date)
+VALUES
+    (1, 7, '2014-06-23');
+
+INSERT INTO
+    song_plays (id, song_id_fk, client_id_fk, date)
+VALUES
+    (1, 7, 1, '2014-06-23'),
+    (2, 7, 1, '2014-06-24'),
+    (3, 7, 1, '2014-06-25'),
+    (4, 7, 1, '2014-06-26'),
+    (5, 7, 1, '2014-06-27'),
+    (6, 7, 1, '2014-06-28'),
+    (7, 7, 1, '2014-06-29'),
+    (8, 7, 1, '2014-06-30'),
+    (9, 7, 1, '2014-06-31'),
+    (10, 7, 1, '2014-07-01'),
+    (11, 7, 1, '2014-07-02'),
+    (12, 7, 1, '2014-07-03'),
+    (13, 7, 1, '2014-07-04'),
+    (14, 7, 1, '2014-07-05'),
+    (15, 7, 1, '2014-07-06'),
+    (16, 7, 1, '2014-07-07'),
+    (17, 7, 1, '2014-07-08'),
+    (18, 7, 1, '2014-07-09'),
+    (19, 7, 1, '2014-07-10'),
+    (20, 7, 1, '2014-07-11');
 
 -- Albumes con su artista --
 --SELECT artists.name, albums.name, albums.year FROM albums INNER JOIN artists ON albums.artists_id_fk = artists.id;--
